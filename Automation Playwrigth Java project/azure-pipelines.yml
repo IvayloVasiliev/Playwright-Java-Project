@@ -1,0 +1,37 @@
+trigger:
+- main
+pool:
+  vmImage: ubuntu-latest
+variables:
+  MAVEN_OPTS: '-Dmaven.repo.local=$(Pipeline.Workspace)/.m2/repository'
+steps:
+- task: JavaToolInstaller@0
+  inputs:
+    versionSpec: '25'
+    jdkArchitectureOption: x64
+    jdkSourceOption: PreInstalled
+- script: mvn -B spotless:check
+  displayName: Code style
+- script: mvn -B exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium"
+  displayName: Install matching Chromium
+- script: mvn -B -Dheadless=true test
+  displayName: JUnit 5 UI suite
+- task: PublishTestResults@2
+  condition: always()
+  inputs:
+    testResultsFormat: JUnit
+    testResultsFiles: 'target/surefire-reports/TEST-*.xml'
+    failTaskOnFailedTests: true
+- publish: target/playwright-artifacts
+  artifact: playwright-failures
+  condition: failed()
+- publish: target/allure-results
+  artifact: allure-results
+  condition: always()
+- script: mvn -B allure:report
+  displayName: Generate Allure report
+  condition: always()
+- publish: target/site/allure-maven-plugin
+  artifact: allure-report
+  condition: always()
+

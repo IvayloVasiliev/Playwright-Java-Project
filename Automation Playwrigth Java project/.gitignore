@@ -1,0 +1,45 @@
+# Maven and build output
+/target/
+/.m2/
+
+# IDE and editor metadata
+/.idea/
+/.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.factorypath
+
+# Allure generated output and local cache
+/.allure/
+/allure-results/
+/allure-report/
+
+# Java runtime output
+*.class
+*.log
+hs_err_pid*
+
+# Playwright output used outside Maven's target directory
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Local environment and secret files
+.env
+.env.*
+!.env.example
+*.local
+
+# Operating system and temporary files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*~
+*.tmp
+*.swp
