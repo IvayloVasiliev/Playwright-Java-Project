@@ -1,3 +1,7 @@
-﻿# Playwright Java Project
+# Playwright Java Project
 
-Automation project and test documentation collected from the WTB folder.
+## Repository contents
+
+- [Automation Playwrigth Java project](<./Automation Playwrigth Java project/>): The automation project is in this folder. See the folder's [README.md](<./Automation Playwrigth Java project/README.md>) for more information.
+- [BugReport.md](BugReport.md): `# Bug report: Empty cart can be submitted as an order`
+- [ManualTestCases.feature](ManualTestCases.feature): 4 manual test cases.
